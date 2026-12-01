@@ -1,0 +1,20 @@
+
+name: Render Katha Studio Short
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render
+        run: python3 render.py
+      - name: Upload finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: KathaStudio-Short
+          path: output/KathaStudio_Short.mp4
+          retention-days: 7
